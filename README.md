@@ -26,10 +26,5 @@ GitHub Pages: https://ralph-project-tech.github.io/ralph-portfolio.github.io/
 - Contact form sends messages to **ralphrayniel@gmail.com** via FormSubmit (AJAX)
 - Social links: Facebook, Telegram, Gmail (opens Gmail compose), LinkedIn
 
-## Updating the résumé later
-1. Replace `Ralph Rayniel Villaos - Resume.pdf` with the new PDF (keep the exact filename).
-2. Regenerate `resume-data.js` from the new PDF, or simply ask your assistant to do it.
-3. Commit and push — GitHub Pages redeploys in 1–2 minutes.
-
 ## Publishing
 Repo: `ralph-portfolio.github.io` → Settings → Pages → Deploy from a branch → `main` / `(root)`.
