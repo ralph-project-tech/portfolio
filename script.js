@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   /* ---------- Active nav link on scroll ---------- */
-  const sections = ['home','about','skills','projects','experience','contact']
+  const sections = ['home','about','skills','projects','experience']
     .map(id => document.getElementById(id)).filter(Boolean);
   function highlightSection() {
     const y = scrollY + 140;
@@ -157,71 +157,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Contact form (only if the contact section exists) ---------- */
   const form = $('#contactForm');
-  const setError = (input, msg) => {
-    const g = input.closest('.form-group');
-    g.querySelector('.error-text').textContent = msg;
-    input.classList.toggle('invalid', !!msg);
-    return !msg;
-  };
-  ['name','email','message'].forEach(id => {
-    const el = document.getElementById(id);
-    el.addEventListener('input', () => setError(el, ''));
-  });
+  if (form) {
+    const setError = (input, msg) => {
+      const g = input.closest('.form-group');
+      g.querySelector('.error-text').textContent = msg;
+      input.classList.toggle('invalid', !!msg);
+      return !msg;
+    };
+    ['name','email','message'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => setError(el, ''));
+    });
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = $('#name'), email = $('#email'), msg = $('#message'), subject = $('#subject').value;
-    let ok = true;
-    ok = setError(name, name.value.trim() ? '' : 'Please enter your name.') && ok;
-    ok = setError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please enter a valid email.') && ok;
-    ok = setError(msg, msg.value.trim().length >= 10 ? '' : 'Please write at least 10 characters.') && ok;
-    if (!ok) { $('.invalid')?.focus(); return; }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#name'), email = $('#email'), msg = $('#message'), subject = $('#subject').value;
+      let ok = true;
+      ok = setError(name, name.value.trim() ? '' : 'Please enter your name.') && ok;
+      ok = setError(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please enter a valid email.') && ok;
+      ok = setError(msg, msg.value.trim().length >= 10 ? '' : 'Please write at least 10 characters.') && ok;
+      if (!ok) { $('.invalid')?.focus(); return; }
 
-    const btn = $('#submitBtn');
-    const successEl = $('#formSuccess'), errorEl = $('#formError');
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-    successEl.hidden = true;
-    if (errorEl) errorEl.hidden = true;
+      const btn = $('#submitBtn');
+      const successEl = $('#formSuccess'), errorEl = $('#formError');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      successEl.hidden = true;
+      if (errorEl) errorEl.hidden = true;
 
-    // Deliver the message to Ralph's email via FormSubmit (no server needed).
-    // First-ever submission triggers a one-time activation email to
-    // ralphrayniel@gmail.com, which must be confirmed before messages arrive.
-    fetch('https://formsubmit.co/ajax/ralphrayniel@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: name.value.trim(),
-        email: email.value.trim(),
-        _replyto: email.value.trim(),
-        _subject: `[Portfolio] ${subject}`,
-        subject: subject,
-        message: msg.value.trim(),
-        _template: 'table',
-        _captcha: 'false'
+      // Deliver the message to Ralph's email via FormSubmit (no server needed).
+      fetch('https://formsubmit.co/ajax/ralphrayniel@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          email: email.value.trim(),
+          _replyto: email.value.trim(),
+          _subject: `[Portfolio] ${subject}`,
+          subject: subject,
+          message: msg.value.trim(),
+          _template: 'table',
+          _captcha: 'false'
+        })
       })
-    })
-      .then(async response => {
-        const data = await response.json().catch(() => ({}));
-        // FormSubmit returns HTTP 200 even when not delivered yet (e.g. activation pending)
-        if (!response.ok || data.success === false || data.success === 'false') {
-          throw new Error(data.message || ('Send failed: ' + response.status));
-        }
-        successEl.hidden = false;
-        form.reset();
-      })
-      .catch(err => {
-        console.error('Contact form send failed:', err);
-        if (errorEl) {
-          const detail = errorEl.querySelector('.error-detail');
-          if (detail && err && err.message) detail.textContent = ` (${err.message})`;
-          errorEl.hidden = false;
-        }
-      })
-      .finally(() => { btn.textContent = 'Send Message'; btn.disabled = false; });
-  });
+        .then(async response => {
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.success === false || data.success === 'false') {
+            throw new Error(data.message || ('Send failed: ' + response.status));
+          }
+          successEl.hidden = false;
+          form.reset();
+        })
+        .catch(err => {
+          console.error('Contact form send failed:', err);
+          if (errorEl) {
+            const detail = errorEl.querySelector('.error-detail');
+            if (detail && err && err.message) detail.textContent = ` (${err.message})`;
+            errorEl.hidden = false;
+          }
+        })
+        .finally(() => { btn.textContent = 'Send Message'; btn.disabled = false; });
+    });
+  }
 
   /* ---------- IntelliBin details modal ---------- */
   const intellibinModal = $('#intellibinModal');
