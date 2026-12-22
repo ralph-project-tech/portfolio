@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ralph Rayniel Z Villaos — IT portfolio. Web design, UI/UX, front-end, React Native, data encoding and IT support skills, experience and contact." />
+  <meta name="theme-color" content="#0b0f1e" />
+  <title>Ralph Rayniel Z Villaos — IT Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d5cff'/><text x='50' y='66' font-size='48' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Progress bar ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Ralph<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="Ralph%20Rayniel%20Villaos%20-%20Resume.pdf" download="Ralph Rayniel Villaos - Resume.pdf" data-download-resume title="Download my resume (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+          Resume
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero / Home ===== -->
+    <section class="hero" id="home">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <span class="badge"><span class="pulse-dot"></span> Open for Job Opportunities</span>
+          <h1>Hi, I'm <span class="gradient-text">Ralph Rayniel Z Villaos</span></h1>
+          <h2 class="typing-line">I'm <span class="typed" id="typedText"></span><span class="caret">|</span></h2>
+          <p>
+            Motivated IT professional with experience in customer communication, administrative support,
+            data encoding, and basic technical assistance. A fast learner with strong attention to
+            detail who works well independently and as part of a team. Built an IoT smart waste bin
+            monitoring system using React Native, Firebase, and ESP32.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Hire Me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+            <a class="btn btn-ghost" href="Ralph%20Rayniel%20Villaos%20-%20Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
+          </div>
+
+          <div class="socials" aria-label="Social links">
+            <a href="https://www.facebook.com/ayehhhhhhhhhhh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://t.me/ayehhhhhh10" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ralphrayniel@gmail.com" target="_blank" rel="noopener" aria-label="Gmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+            <a href="https://www.linkedin.com/in/ralphraynielvillaos/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+          </div>
+
+          <div class="stats">
+            <div><strong><span data-count="2">0</span></strong><span>Internships Completed</span></div>
+            <div><strong><span data-count="9">0</span></strong><span>Core Skills</span></div>
+            <div><strong><span data-count="2">0</span></strong><span>Certifications</span></div>
+          </div>
+        </div>
+
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <div class="initials-avatar" aria-hidden="true">RV</div>
+            <!-- Your photo: photo.webp in this folder -->
+            <img class="hero-img" src="photo.webp" alt="Ralph Rayniel Z Villaos" onerror="this.remove()" />
+          </div>
+          <div class="floating-card card-1">
+            <span class="fc-icon">💻</span>
+            <div><strong>Front-End &amp; UI/UX</strong><small>Web Designer</small></div>
+          </div>
+          <div class="floating-card card-2">
+            <span class="fc-icon">✓</span>
+            <div><strong>Internship Experience</strong><small>ISTA • Pru Life UK</small></div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-down" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">About Me</span>
+          <h2>Let me introduce <span class="gradient-text">myself</span></h2>
+          <p>A quick snapshot of who I am and what I bring to a team.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-card-main">
+              <img src="laptop.jpg" alt="Ralph's laptop showing IntelliBin app code in VS Code" />
+              <div class="about-badge"><strong>IT</strong><small>Diploma in IT • Graduating</small></div>
+            </div>
+          </div>
+
+          <div class="about-text reveal">
+            <h3>IT professional interested in web design, front-end development &amp; IT support</h3>
+            <p>
+              I'm Ralph Rayniel Z Villaos, an IT professional currently graduating with a Diploma in Information
+              Technology from the Polytechnic University of the Philippines (Lopez Campus).
+              I have internship experience in IT support, data encoding, recruitment assistance
+              and marketing materials creation.
+            </p>
+            <p>
+              I am willing to learn new responsibilities, adapt to different work environments,
+              and contribute positively to the organization — whether in web design and front-end
+              work, graphics, data encoding, or technical and administrative support.
+            </p>
+
+            <ul class="info-list">
+              <li><span>Name:</span> Ralph Rayniel Z Villaos</li>
+              <li><span>Location:</span> Yaganak, Calauag, Quezon</li>
+              <li><span>Email:</span> <a href="mailto:ralphrayniel@gmail.com">ralphrayniel@gmail.com</a></li>
+              <li><span>Phone:</span> <a href="tel:09776543251">09776543251</a></li>
+              <li><span>Course:</span> Diploma in Information Technology (2023–Present • Graduating)</li>
+              <li><span>Availability:</span> <em class="text-green">Open to opportunities</em></li>
+            </ul>
+
+            <div class="about-actions">
+              <a class="btn btn-primary" href="Ralph%20Rayniel%20Villaos%20-%20Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
+              <a href="#contact" class="btn btn-outline">Let's Talk</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & certifications -->
+        <div class="edu-grid reveal">
+          <article class="mini-card">
+            <span class="mini-icon">🎓</span>
+            <div><h4>Diploma in Information Technology</h4><p>Polytechnic University of the Philippines, Lopez Campus • 2023 – Present • Graduating</p></div>
+          </article>
+          <article class="mini-card">
+            <span class="mini-icon">📚</span>
+            <div><h4>Accountancy and Business Management</h4><p>Senior High School — Saint Peter's School (Calauag) Inc. • 2022 – 2023</p></div>
+          </article>
+          <article class="mini-card">
+            <span class="mini-icon">🏆</span>
+            <div><h4>Certificates of Internship</h4><p>ISTA Personnel Solutions (2025) • Pru Life UK (2026)</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">My Skills</span>
+          <h2>What I do <span class="gradient-text">best</span></h2>
+          <p>Skills from my résumé, strengthened through my studies and internships.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-bars reveal">
+            <div class="skill" data-progress="90"><div class="skill-top"><span>Data Encoding &amp; Entry</span><span>90%</span></div><div class="bar"><span></span></div></div>
+            <div class="skill" data-progress="88"><div class="skill-top"><span>Communication Skills</span><span>88%</span></div><div class="bar"><span></span></div></div>
+            <div class="skill" data-progress="85"><div class="skill-top"><span>Basic Microsoft Office</span><span>85%</span></div><div class="bar"><span></span></div></div>
+            <div class="skill" data-progress="80"><div class="skill-top"><span>Web Designer / UI/UX</span><span>80%</span></div><div class="bar"><span></span></div></div>
+            <div class="skill" data-progress="78"><div class="skill-top"><span>Front-End Development</span><span>78%</span></div><div class="bar"><span></span></div></div>
+            <div class="skill" data-progress="75"><div class="skill-top"><span>React Native (Expo)</span><span>75%</span></div><div class="bar"><span></span></div></div>
+          </div>
+
+          <div class="services reveal">
+            <article class="service-card">
+              <span class="service-icon">🌐</span>
+              <h4>Web Design / UI/UX</h4>
+              <p>Designing clean, user-friendly web interfaces with attention to detail.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-icon">💻</span>
+              <h4>Front-End Development</h4>
+              <p>Building responsive web pages and bringing designs to life in the browser.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-icon">📱</span>
+              <h4>React Native (Expo)</h4>
+              <p>Built the IntelliBin mobile app for live bin monitoring, tracking charts, and full-bin alerts.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-icon">🎨</span>
+              <h4>Graphics Design</h4>
+              <p>Creating promotional posters and marketing materials, as done during my Pru Life UK internship.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-icon">🛠️</span>
+              <h4>IT Support</h4>
+              <p>Basic technical support and troubleshooting of computer, software, and network issues, including installing applications.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-icon">⌨️</span>
+              <h4>Data Encoding &amp; Entry</h4>
+              <p>Encoding and organizing documents and maintaining accurate digital records.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="chips reveal" aria-label="Skills from resume">
+          <span>Web Designer / UI/UX</span><span>Front-End</span><span>React Native (Expo)</span><span>Data Encoding</span><span>Data Entry</span>
+          <span>Basic Microsoft Office</span><span>Graphics Designer</span><span>Attention to Details</span><span>Communication Skills</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">My Portfolio</span>
+          <h2>Featured <span class="gradient-text">projects</span></h2>
+          <p>A smart waste-management app I created, with live sensor monitoring.</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal intellibin-card" data-category="app" data-open-intellibin title="Click to view app design and functions">
+            <div class="project-img"><img src="intellibin.jpg" alt="IntelliBin smart waste management app banner" loading="lazy" />
+              <div class="project-overlay"><button type="button" class="btn btn-sm btn-primary" data-open-intellibin>View Design &amp; Functions</button><a href="https://github.com/ayeh-design/IntelliBin" target="_blank" rel="noopener" class="btn btn-sm btn-outline light">GitHub</a></div>
+            </div>
+            <div class="project-body">
+              <h3>IntelliBin — Smart Waste Management App</h3>
+              <p>A smart segregation bin app that monitors Residual, Recyclable and Biodegradable compartment levels in real time via sensors and Firebase — with full-bin alerts, logs, tracking and bin control.</p>
+              <div class="tags"><span>React Native</span><span>Expo</span><span>Firebase</span><span>ESP32 / IoT</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-img"><img src="portfolio-shot.png" alt="Screenshot of Ralph Rayniel Z Villaos portfolio website" loading="lazy" />
+              <div class="project-overlay"><a href="#home" class="btn btn-sm btn-primary">View Live Site</a></div>
+            </div>
+            <div class="project-body">
+              <h3>Personal Portfolio Website</h3>
+              <p>This website — a responsive dark-themed portfolio built with HTML, CSS and JavaScript, featuring animated hero, skills, experience timeline, and downloadable résumé.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">My Journey</span>
+          <h2>Internship <span class="gradient-text">experience</span></h2>
+          <p>Where I've trained and what I did during my internships.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <span class="date">March 25, 2026</span>
+              <h3>Recruitment and Marketing Intern</h3>
+              <h4>Pru Life UK</h4>
+              <ul>
+                <li>Assisted in promoting insurance products to potential clients.</li>
+                <li>Communicated with clients and applicants professionally.</li>
+                <li>Assisted in recruiting and screening potential applicants.</li>
+                <li>Created promotional posters and marketing materials.</li>
+                <li>Encoded and maintained company records and information.</li>
+                <li>Assisted with administrative and daily office tasks.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card">
+              <span class="date">July 16, 2025</span>
+              <h3>IT Support Intern</h3>
+              <h4>ISTA Personnel Solutions</h4>
+              <ul>
+                <li>Provided basic technical support to employees.</li>
+                <li>Assisted in troubleshooting computer, software, and network issues.</li>
+                <li>Installed and configured computer applications.</li>
+                <li>Encoded and organized company documents and information.</li>
+                <li>Assisted the IT team with daily operations.</li>
+                <li>Performed data entry and maintained accurate digital records.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Certifications -->
+        <div class="testimonials reveal">
+          <blockquote class="testimonial-card">
+            <p>Certificate of Internship awarded for completing my internship training and duties as an IT Support Intern.</p>
+            <footer><strong>ISTA Personnel Solutions</strong><span>Certificate of Internship • 2025</span></footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>Certificate of Internship awarded for completing my internship training in recruitment and marketing support.</p>
+            <footer><strong>Pru Life UK</strong><span>Certificate of Internship • 2026</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Let's work <span class="gradient-text">together</span></h2>
+          <p>Have an internship, job, or project in mind? Send a message — I usually reply within 24 hours.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a class="info-card" href="mailto:ralphrayniel@gmail.com">
+              <span class="info-icon">✉️</span>
+              <div><strong>Email Me</strong><small>ralphrayniel@gmail.com</small></div>
+            </a>
+            <a class="info-card" href="tel:09776543251">
+              <span class="info-icon">📞</span>
+              <div><strong>Call / Text Me</strong><small>09776543251</small></div>
+            </a>
+            <div class="info-card">
+              <span class="info-icon">📍</span>
+              <div><strong>Location</strong><small>Yaganak, Calauag, Quezon</small></div>
+            </div>
+            <a class="btn btn-primary btn-block" href="Ralph%20Rayniel%20Villaos%20-%20Resume.pdf" target="_blank" rel="noopener">View My Résumé (PDF)</a>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input id="name" name="name" type="text" placeholder="Jane Smith" required />
+                <small class="error-text"></small>
+              </div>
+              <div class="form-group">
+                <label for="email">Your Email *</label>
+                <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+                <small class="error-text"></small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject">
+                <option>Virtual Assistant</option>
+                <option>Data Entry</option>
+                <option>Data Encoding</option>
+                <option>Administrative Assistant</option>
+                <option>IT Support Assistant</option>
+                <option>Web Designer / UI/UX Designer</option>
+                <option>Front-End Developer</option>
+                <option>Graphics Designer</option>
+                <option>Job Opportunity</option>
+                <option>Freelance Project</option>
+                <option>Interview Invitation</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="5" placeholder="Hi Ralph, I'd like to talk about..." required></textarea>
+              <small class="error-text"></small>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Send Message</button>
+            <p class="form-success" id="formSuccess" role="status" hidden>✓ Thank you! Your message has been sent to Ralph's email — he will reply as soon as he can.</p>
+            <p class="form-error" id="formError" role="alert" hidden>Sorry, sending failed.<span class="error-detail"></span> Please email Ralph directly at <a href="mailto:ralphrayniel@gmail.com">ralphrayniel@gmail.com</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo">Ralph<span>.</span></a>
+      <p>Built with HTML, CSS &amp; JavaScript • © <span id="year"></span> Ralph Rayniel Z Villaos</p>
+      <div class="socials small">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/ralphraynielvillaos/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:ralphrayniel@gmail.com" aria-label="Email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <!-- ===== Printable résumé (only visible when printing) ===== -->
+  <div id="printResume" aria-hidden="true">
+    <h1>Ralph Rayniel Z Villaos</h1>
+    <p class="pr-role">IT</p>
+    <p class="pr-contact">09776543251 • ralphrayniel@gmail.com • Yaganak, Calauag, Quezon</p>
+    <hr />
+    <h2>Professional Summary</h2>
+    <p>Motivated and dependable individual with experience in customer communication, administrative support, data encoding, and basic technical assistance. A fast learner with good interpersonal skills, strong attention to detail, and the ability to work effectively both independently and as part of a team. Built an IoT smart waste bin monitoring system using React Native, Firebase, and ESP32. Willing to learn new responsibilities, adapt to different work environments, and contribute positively to the organization.</p>
+    <h2>Skills</h2>
+    <p>Web Designer / UI/UX • Front-End • React Native (Expo) • Data Encoding • Data Entry • Basic Microsoft Office • Graphics Designer • Attention to Details • Communication Skills</p>
+    <h2>Education</h2>
+    <p><strong>Diploma in Information Technology</strong> — Polytechnic University of the Philippines, Lopez Campus (2023 – Present, Graduating)</p>
+    <p><strong>Accountancy and Business Management (Senior High School)</strong> — Saint Peter's School (Calauag) Inc., J.P. Rizal St., Brgy. Tres, Calauag, Quezon (2022 – 2023)</p>
+    <h2>Experience</h2>
+    <p><strong>Recruitment and Marketing Intern — Pru Life UK (March 25, 2026):</strong> Promoted insurance products to potential clients; communicated professionally with clients and applicants; assisted in recruiting and screening applicants; created promotional posters and marketing materials; encoded and maintained company records; assisted with administrative and daily office tasks.</p>
+    <p><strong>IT Support Intern — ISTA Personnel Solutions (July 16, 2025):</strong> Provided basic technical support to employees; assisted in troubleshooting computer, software, and network issues; installed and configured computer applications; encoded and organized company documents and information; assisted the IT team with daily operations; performed data entry and maintained accurate digital records.</p>
+    <h2>Projects</h2>
+    <p><strong>IntelliBin: Smart Waste Bin Monitoring System (2026, Team Project):</strong> Developed a mobile app (React Native, TypeScript) that shows live bin fill levels, daily waste totals, and tracking charts from Firebase; wrote ESP32 firmware (C++) that reads ultrasonic sensors and uploads fill levels to the cloud; integrated an ESP32-CAM with the Gemini AI API to identify scanned waste and classify it as Residual, Recyclable, or Biodegradable; implemented push notifications for new scans and full-bin alerts, and released the app as an installable Android build with over-the-air updates.</p>
+    <p><strong>Technologies:</strong> React Native (Expo) • TypeScript • Firebase • ESP32 (C++) • Gemini API</p>
+    <h2>Certifications</h2>
+    <p>Certificate of Internship — ISTA Personnel Solutions (2025) • Certificate of Internship — Pru Life UK (2026)</p>
+  </div>
+
+  <!-- ===== IntelliBin project details modal ===== -->
+  <div class="modal-overlay" id="intellibinModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="intellibinTitle">
+      <button class="modal-close" id="intellibinClose" aria-label="Close IntelliBin details">&times;</button>
+      <img class="modal-banner" src="intellibin.jpg" alt="IntelliBin smart waste management banner" />
+      <div class="modal-body">
+        <div class="modal-head">
+          <img class="modal-logo" src="intellibin-app-logo.png" alt="IntelliBin app logo" />
+          <div>
+            <h3 id="intellibinTitle">IntelliBin — Smart Waste Management App</h3>
+            <p>A Smart Trash Bin Monitoring System that segregates waste into <strong>Residual</strong>, <strong>Recyclable</strong>, and <strong>Biodegradable</strong> compartments and monitors them live through sensors connected to the app via Firebase.</p>
+          </div>
+        </div>
+
+        <h4 class="modal-section-title">App Design — Actual Screenshots</h4>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="intellibin-dashboard.jpg" alt="IntelliBin dashboard showing live system status and compartment levels" loading="lazy" />
+            <figcaption><strong>Dashboard</strong><br />Live System Status &amp; compartment levels</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="intellibin-bin-details.jpg" alt="IntelliBin bin status details showing fill level per compartment" loading="lazy" />
+            <figcaption><strong>Bin Status Details</strong><br />Real-time fill level per compartment</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="intellibin-tracking.jpg" alt="IntelliBin waste tracking insights with daily weekly monthly views" loading="lazy" />
+            <figcaption><strong>Waste Tracking</strong><br />Category totals in kg &amp; daily chart</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="intellibin-tracking-breakdown.jpg" alt="IntelliBin daily breakdown chart and category breakdown" loading="lazy" />
+            <figcaption><strong>Tracking Breakdown</strong><br />Daily activity &amp; category share</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="intellibin-control.jpg" alt="IntelliBin control panel with camera scan and last detected item" loading="lazy" />
+            <figcaption><strong>Control Panel</strong><br />Camera Scan &amp; last detected item</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="intellibin-logs.jpg" alt="IntelliBin activity logs showing total scans and recent detections" loading="lazy" />
+            <figcaption><strong>Activity Logs</strong><br />Total scans &amp; recent detection history</figcaption>
+          </figure>
+        </div>
+        <p class="mock-note">Actual screenshots from the IntelliBin app (Dashboard, Bin Details, Waste Tracking, Control Panel, Activity Logs).</p>
+
+        <h4 class="modal-section-title">Functions</h4>
+        <ul class="feature-list">
+          <li><strong>📊 Live Dashboard Monitoring</strong><span>Real-time fill levels for Residual, Recyclable and Biodegradable compartments, today's waste, and items scanned — streamed from Firebase.</span></li>
+          <li><strong>📷 Camera Scan &amp; Auto-Detection</strong><span>The ESP32-CAM scans waste items; the Control Panel shows scanning status and the last detected item with its category.</span></li>
+          <li><strong>🔔 Full-Bin Alerts</strong><span>Status warnings as compartments fill up, with push notifications on Android (`intellibin-alerts`).</span></li>
+          <li><strong>📈 Waste Tracking &amp; Insights</strong><span>Daily, weekly and monthly breakdown charts and category totals in kilograms.</span></li>
+          <li><strong>🧾 Activity Logs</strong><span>Complete detection history with item, category and timestamp, plus scan counts per category.</span></li>
+          <li><strong>🛠️ Smart Bin Hardware</strong><span>Ultrasonic sensors measure fill levels while the servo/stepper mechanism sorts waste into the right compartment.</span></li>
+        </ul>
+
+        <div class="tags modal-tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Firebase</span><span>ESP32-CAM</span><span>Ultrasonic Sensors</span></div>
+
+        <div class="modal-actions">
+          <a class="btn btn-primary" href="https://github.com/ayeh-design/IntelliBin" target="_blank" rel="noopener">View Code on GitHub</a>
+          <button type="button" class="btn btn-outline" id="intellibinCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
